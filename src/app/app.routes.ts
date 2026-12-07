@@ -1,20 +1,24 @@
 import { Routes } from '@angular/router';
-import { LoginComponent } from './pages/login/login.component';
-import { LayoutComponent } from './pages/layout/layout.component';
-import { DashboardComponent } from './pages/dashboard/dashboard.component';
-import { EmployeeComponent } from './pages/employee/employee.component';
-import { ProjectComponent } from './pages/project/project.component';
-import { ProjectEmployeeComponent } from './pages/project-employee/project-employee.component';
-import { ProjectformComponent } from './pages/projectform/projectform.component';
+import { Login } from './pages/login/login';
+import { Layout } from './pages/layout/layout';
+import { Dashboard } from './pages/dashboard/dashboard';
+import { EmployeeList } from './pages/employee-list/employee-list';
+import { Projects } from './pages/projects/projects';
+import { EmployeeForm } from './pages/employee-form/employee-form';
 
 export const routes: Routes = [
-    {path:'',redirectTo:'login',pathMatch:'full'},
-    {path:'login',component:LoginComponent},
-    {path:'',component:LayoutComponent,children:[
-        {path:'dashboard',component:DashboardComponent},
-        {path:'employee', component:EmployeeComponent},
-        {path:'project',component:ProjectComponent},
-         {path:'new-project/:id',component:ProjectformComponent},
-        {path:'project-employee',component:ProjectEmployeeComponent}
-    ]}
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
+  { path: 'login', component: Login },
+  {
+    path: 'admin',
+    component: Layout,
+    children: [
+      { path: 'dashboard', component: Dashboard },
+      { path: 'employee', component: EmployeeList },
+      { path: 'projects', component: Projects },
+      { path: 'employee-form', component: EmployeeForm },
+      { path: 'employee-form/:id', component: EmployeeForm }
+    ]
+  }
 ];
+
