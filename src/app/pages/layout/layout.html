@@ -1,0 +1,47 @@
+<div class="app-wrapper">
+    <!-- Mobile sidebar -->
+    @if(isSidebarOpen){
+    <div class="sidebar-overlay" (click)="closeSidebar()"></div>
+    }
+
+    <!--  sidebar -->
+    <aside class="app-sidebar" [class.sidebar-open]="isSidebarOpen">
+
+        <div class="sidebar-brand d-felx align-items-center gap-2 px-4 py-4">
+            <div class="brand-icon">EM</div>
+            <div class="brand-name">Employee<span>Hub</span></div>
+
+        </div>
+
+        <!-- navigation -->
+
+        <nav class="sidebar-nav flex-grow-1 py-4 mt-4">
+
+            @for(group of sidebarMenu;track group.title){
+            <div class="menu-title">
+                {{ group.title }}
+            </div>
+
+            <ul>
+                @for(item of group.items;track item.label){
+                <li>
+                    <a [routerLink]="item.route" routerLinkActive="active" (click)="closeSidebar()" class="nav-item">
+                        <i class="bi" [class]=" 'bi'+item.icons"></i>
+                        {{item.label}}</a>
+                </li>
+                }
+            </ul>
+
+            }
+
+
+
+        </nav>
+         <!-- Sidebar Footer -->
+  <div class="sidebar-footer">
+    <div>© 2026 EmployeeHub</div>
+    <small>Employee Management System</small>
+  </div>
+
+    </aside>
+</div>

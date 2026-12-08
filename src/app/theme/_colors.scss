@@ -1,0 +1,42 @@
+
+// ==================================
+// 1. CSS THEME VARIABLES
+// ==================================
+
+:host {
+  --lk-primary: #079FE8;
+  --lk-primary-darkest: #00193a;
+  --lk-primary-dark: #003B78;
+  --lk-primary-light: #32B8F5;
+
+  --lk-gold: #E9A51A;
+  --lk-gold-light: #F6CB63;
+
+  --lk-cream: #FFFDF9;
+  --lk-paper: #F5F0E6;
+
+  --lk-text: #003B78;
+  --lk-text-light: #586B80;
+
+  --lk-white: #FFFFFF;
+  --lk-border: #D9EAF3;
+  --lk-blue-soft: #EAF7FE;
+  --lk-gold-soft: #FFF5DE;
+}
+
+// ==================================
+// 2. SCSS VARIABLES
+// ==================================
+
+$primary: var(--lk-primary);
+$primary-dark: var(--lk-primary-dark);
+$darkest: var(--lk-primary-darkest);
+
+$gold: var(--lk-gold);
+$gold-light: var(--lk-gold-light);
+
+$text-color: var(--lk-text);
+$text-muted: var(--lk-text-light);
+
+$white: var(--lk-white);
+$border-color: var(--lk-border);

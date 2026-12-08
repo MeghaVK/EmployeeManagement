@@ -1,0 +1,786 @@
+
+@use '../../theme/colors' as *;
+@use '../../theme/mixins' as *;
+// Main page
+
+// =============================================
+// EMPLOYEEHUB - LOGIN PAGE
+// Angular 21 | Bootstrap 5 | SCSS
+// =============================================
+
+
+// =============================================
+// 1. THEME VARIABLES
+// =============================================
+
+:host {
+
+  // Primary Colors
+  --lk-primary: #079FE8;
+  --lk-primary-darkest: #00193a;
+  --lk-primary-dark: #003B78;
+  --lk-primary-light: #32B8F5;
+
+  // Gold Colors
+  --lk-gold: #E9A51A;
+  --lk-gold-light: #F6CB63;
+
+  // Background Colors
+  --lk-cream: #FFFDF9;
+  --lk-paper: #F5F0E6;
+
+  // Text Colors
+  --lk-text: #003B78;
+  --lk-text-light: #586B80;
+
+  // Common Colors
+  --lk-white: #FFFFFF;
+  --lk-black: #111111;
+
+  // Decorative Colors
+  --lk-blue-soft: #EAF7FE;
+  --lk-gold-soft: #FFF5DE;
+  --lk-border: #D9EAF3;
+}
+
+
+// =============================================
+// 2. SCSS VARIABLES
+// =============================================
+
+$primary: var(--lk-primary);
+$primary-dark: var(--lk-primary-dark);
+$darkest: var(--lk-primary-darkest);
+$gold: var(--lk-gold);
+$gold-light: var(--lk-gold-light);
+
+$cream: var(--lk-cream);
+$white: var(--lk-white);
+
+$text-color: var(--lk-text);
+$text-muted: var(--lk-text-light);
+
+$border-color: var(--lk-border);
+
+$font-family: 'Inter', 'Segoe UI', sans-serif;
+
+$transition: all 0.3s ease;
+
+
+// =============================================
+// 3. SCSS MIXINS
+// =============================================
+
+// Flex Center
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Flex Between
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// Primary Button
+@mixin primary-button {
+  background: $primary-dark;
+  color: $white;
+  border: none;
+  border-radius: 9px;
+  font-weight: 600;
+  transition: $transition;
+  cursor: pointer;
+
+  &:hover {
+    background: $primary;
+    transform: translateY(-2px);
+  }
+}
+
+// Input Focus
+@mixin input-focus {
+  border-color: $primary;
+  box-shadow: 0 0 0 3px rgba(7, 159, 232, 0.12);
+  outline: none;
+}
+
+// Mobile Breakpoint
+@mixin mobile {
+  @media (max-width: 575.98px) {
+    @content;
+  }
+}
+
+// Tablet Breakpoint
+@mixin tablet {
+  @media (max-width: 991.98px) {
+    @content;
+  }
+}
+
+
+// =============================================
+// 4. GLOBAL STYLES
+// =============================================
+
+:host {
+  display: block;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.login-page {
+  min-height: 100vh;
+  background: $cream;
+  color: $text-color;
+  font-family: $font-family;
+}
+
+
+// =============================================
+// 5. LEFT BRANDING SECTION
+// =============================================
+
+.branding-section {
+  background: linear-gradient(
+    145deg,
+    $darkest,
+    $primary-dark
+  );
+
+  color: $white;
+  padding: 55px 8%;
+
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.branding-content {
+  width: 100%;
+  max-width: 520px;
+  min-height: 80vh;
+  margin: auto;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+
+// =============================================
+// 6. BRAND LOGO
+// =============================================
+
+.brand-logo,
+.mobile-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+
+  @include flex-center;
+
+  background: $gold;
+  color: $darkest;
+
+  border-radius: 10px;
+
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.brand-name {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: $white;
+
+  span {
+    color: $gold-light;
+  }
+}
+
+
+// =============================================
+// 7. BRANDING MESSAGE
+// =============================================
+
+.branding-message {
+  max-width: 520px;
+
+  .welcome-label {
+    display: inline-block;
+
+    color: $gold-light;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    margin-bottom: 22px;
+  }
+
+  h1 {
+    color: $white;
+
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.2;
+
+    letter-spacing: -1.5px;
+    margin-bottom: 22px;
+
+    span {
+      display: block;
+      color: $gold-light;
+    }
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.75);
+
+    font-size: 15px;
+    line-height: 1.9;
+
+    max-width: 440px;
+    margin-bottom: 30px;
+  }
+}
+
+
+// =============================================
+// 8. FEATURE LIST
+// =============================================
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  margin-top: 32px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: translateX(5px);
+  }
+
+  .feature-icon {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+
+    @include flex-center;
+
+    border-radius: 50%;
+
+    background: rgba(233, 165, 26, 0.15);
+    color: $gold-light;
+
+    font-size: 13px;
+    font-weight: 700;
+  }
+}
+
+
+// =============================================
+// 9. BRANDING FOOTER
+// =============================================
+
+.branding-footer {
+  @include flex-between;
+
+  padding-top: 22px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+}
+
+
+// =============================================
+// 10. RIGHT LOGIN SECTION
+// =============================================
+
+.login-section {
+  min-height: 100vh;
+  padding: 45px 8%;
+
+  background: $cream;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+}
+
+
+// =============================================
+// 11. LOGIN HEADING
+// =============================================
+
+.login-heading {
+  margin-bottom: 38px;
+
+  .login-subtitle {
+    color: $primary;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  h2 {
+    font-size: 34px;
+    font-weight: 700;
+    color: $primary-dark;
+
+    margin: 15px 0 10px;
+    letter-spacing: -1px;
+  }
+
+  p {
+    color: $text-muted;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+}
+
+
+// =============================================
+// 12. FORM CONTROLS
+// =============================================
+
+.form-group {
+  margin-bottom: 23px;
+}
+
+.form-label {
+  display: block;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  color: $primary-dark;
+  margin-bottom: 9px;
+}
+
+.form-control {
+  height: 52px;
+
+  border: 1px solid $border-color;
+  border-radius: 9px;
+
+  padding: 12px 15px;
+
+  font-size: 14px;
+  color: $text-color;
+
+  background: $white;
+
+  transition: $transition;
+
+  &::placeholder {
+    color: #9AA9B7;
+    font-size: 13px;
+  }
+
+  &:focus {
+    @include input-focus;
+  }
+}
+
+
+// =============================================
+// 13. PASSWORD FIELD
+// =============================================
+
+.password-wrapper {
+  position: relative;
+
+  .form-control {
+    padding-right: 70px;
+  }
+}
+
+.password-toggle {
+  position: absolute;
+
+  right: 15px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  border: none;
+  background: transparent;
+
+  color: $primary;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  &:hover {
+    color: $primary-dark;
+  }
+}
+
+
+// =============================================
+// 14. REMEMBER ME & FORGOT PASSWORD
+// =============================================
+
+.login-options {
+  @include flex-between;
+
+  margin: 20px 0 28px;
+  gap: 10px;
+}
+
+.form-check-label {
+  color: $text-muted;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.form-check-input {
+  cursor: pointer;
+
+  &:checked {
+    background-color: $primary;
+    border-color: $primary;
+  }
+
+  &:focus {
+    box-shadow: 0 0 0 3px rgba(7, 159, 232, 0.12);
+  }
+}
+
+.forgot-link {
+  font-size: 12px;
+  color: $primary;
+
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    color: $primary-dark;
+    text-decoration: underline;
+  }
+}
+
+
+// =============================================
+// 15. LOGIN BUTTON
+// =============================================
+
+.login-btn {
+  @include primary-button;
+
+  height: 52px;
+  font-size: 14px;
+  width: 100%;
+
+  .button-arrow {
+    display: inline-block;
+    margin-left: 8px;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover .button-arrow {
+    transform: translateX(5px);
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(7, 159, 232, 0.3);
+    outline-offset: 3px;
+  }
+}
+
+
+// =============================================
+// 16. SECURITY DIVIDER
+// =============================================
+
+.login-divider {
+  margin: 35px 0 22px;
+  text-align: center;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+
+    top: 50%;
+    left: 0;
+
+    width: 100%;
+    height: 1px;
+
+    background: $border-color;
+  }
+
+  span {
+    position: relative;
+
+    background: $cream;
+    padding: 0 15px;
+
+    color: $text-muted;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+}
+
+
+// =============================================
+// 17. SECURITY NOTE
+// =============================================
+
+.security-note {
+  @include flex-center;
+
+  gap: 8px;
+
+  color: $text-muted;
+  font-size: 12px;
+  text-align: center;
+}
+
+.security-icon {
+  color: $gold;
+  font-size: 17px;
+}
+
+
+// =============================================
+// 18. LOGIN FOOTER
+// =============================================
+
+.login-footer {
+  margin-top: 40px;
+
+  text-align: center;
+
+  color: $text-muted;
+  font-size: 12px;
+
+  a {
+    color: $primary;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+
+// =============================================
+// 19. PAGE FOOTER
+// =============================================
+
+.page-footer {
+  position: absolute;
+  bottom: 20px;
+
+  color: #8997A5;
+  font-size: 11px;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      color: $primary;
+    }
+  }
+
+  span {
+    margin: 0 8px;
+    color: $gold;
+  }
+}
+
+
+// =============================================
+// 20. TABLET RESPONSIVE
+// =============================================
+
+@include tablet {
+
+  .branding-section {
+    padding: 40px 6%;
+  }
+
+  .login-section {
+    padding: 40px 30px 70px;
+  }
+
+  .login-card {
+    max-width: 450px;
+  }
+
+}
+
+
+// =============================================
+// 21. MOBILE RESPONSIVE
+// =============================================
+
+@include mobile {
+
+  .login-page {
+    background: $white;
+  }
+
+  .login-section {
+    min-height: 100vh;
+
+    padding: 25px 22px 65px;
+
+    justify-content: flex-start;
+  }
+
+  .mobile-brand {
+    width: 100%;
+    max-width: 430px;
+
+    margin-bottom: 60px;
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+    }
+
+    .brand-name {
+      font-size: 22px;
+      color: $primary-dark;
+
+      span {
+        color: $primary;
+      }
+    }
+  }
+
+  .login-card {
+    max-width: 430px;
+  }
+
+  .login-heading {
+    margin-bottom: 30px;
+
+    h2 {
+      font-size: 29px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+  .form-control {
+    height: 50px;
+  }
+
+  .login-options {
+    margin: 18px 0 25px;
+  }
+
+  .login-btn {
+    height: 50px;
+  }
+
+  .login-divider {
+    margin-top: 30px;
+  }
+
+  .login-footer {
+    margin-top: 32px;
+    line-height: 2;
+  }
+
+  .page-footer {
+    bottom: 18px;
+    font-size: 10px;
+  }
+
+}
+
+
+// =============================================
+// 22. SMALL MOBILE RESPONSIVE
+// =============================================
+
+@media (max-width: 360px) {
+
+  .login-section {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .login-heading h2 {
+    font-size: 26px;
+  }
+
+  .login-options {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+}
+
+
+.alert {
+  border-radius: 8px;
+  font-size: 14px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+}
+
+.alert-success {
+  background-color: #e8f7ee;
+  color: #187442;
+  border: 1px solid #b7e4c7;
+}
+
+.alert-danger {
+  background-color: #fff0f0;
+  color: #b42318;
+  border: 1px solid #f5c2c7;
+}
+
+.btn-close {
+  font-size: 11px;
+}
