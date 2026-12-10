@@ -1,1 +1,129 @@
-<p>dashboard works!</p>
+<div class="dashboard-page">
+  @if (isLoading()) {
+    <div class="dashboard-loading" role="status">
+      <span class="spinner-border text-primary" aria-hidden="true"></span>
+      <span>Loading dashboard...</span>
+    </div>
+  } @else if (hasError()) {
+    <div class="dashboard-error">
+      <i class="bi bi-cloud-slash"></i>
+      <h2>Dashboard unavailable</h2>
+      <p>We couldn't load the latest employee data.</p>
+      <button type="button" class="btn btn-primary" (click)="loadDashboard()">Try again</button>
+    </div>
+  } @else {
+    <section class="dashboard-heading" aria-labelledby="dashboard-title">
+      <div>
+        <p class="eyebrow">Overview</p>
+        <h1 id="dashboard-title">Good to see you</h1>
+        <p>Here’s what’s happening across your organization.</p>
+      </div>
+      <a routerLink="/admin/employee-form" class="btn btn-primary add-employee">
+        <i class="bi bi-person-plus"></i>
+        <span>Add employee</span>
+      </a>
+    </section>
+
+    <section class="metric-grid" aria-label="Organization summary">
+      <article class="metric-card">
+        <div class="metric-icon employees">
+          <i class="bi bi-people"></i>
+        </div>
+        <div>
+          <p>Total employees</p>
+          <strong>{{ summary?.totalEmployee || 0 }}</strong>
+        </div>
+        <a routerLink="/admin/employee" class="metric-link" aria-label="View employees">
+          <i class="bi bi-arrow-up-right"></i>
+        </a>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-icon projects">
+          <i class="bi bi-kanban"></i>
+        </div>
+        <div>
+          <p>Total projects</p>
+          <strong>{{ summary?.totalProject || 0 }}</strong>
+        </div>
+        <a routerLink="/admin/projects" class="metric-link" aria-label="View projects">
+          <i class="bi bi-arrow-up-right"></i>
+        </a>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-icon roles">
+          <i class="bi bi-person-badge"></i>
+        </div>
+        <div>
+          <p>Recent roles</p>
+          <strong>{{ recentEmployees.length }}</strong>
+        </div>
+        <span class="metric-note">Latest entries</span>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="panel recent-employees">
+        <header class="panel-header">
+          <div>
+            <p class="eyebrow">People</p>
+            <h2>Recent employees</h2>
+          </div>
+          <a routerLink="/admin/employee">View all <i class="bi bi-arrow-right"></i></a>
+        </header>
+
+        <div class="employee-list">
+          @for (employee of recentEmployees; track employee.employeeId) {
+            <div class="employee-row">
+              <div class="employee-avatar">{{ employee.employeeName.charAt(0).toUpperCase() }}</div>
+              <div class="employee-copy">
+                <strong>{{ employee.employeeName }}</strong>
+                <span>{{ employee.emailId }}</span>
+              </div>
+              <span class="role-tag">{{ employee.role || 'Employee' }}</span>
+            </div>
+          } @empty {
+            <div class="empty-state">
+              <i class="bi bi-person"></i>
+              <p>No recent employees</p>
+            </div>
+          }
+        </div>
+      </article>
+
+      <article class="panel recent-projects">
+        <header class="panel-header">
+          <div>
+            <p class="eyebrow">Work</p>
+            <h2>Recent projects</h2>
+          </div>
+          <a routerLink="/admin/projects">View all <i class="bi bi-arrow-right"></i></a>
+        </header>
+
+        <div class="project-list">
+          @for (project of recentProjects; track project.projectId) {
+            <div class="project-row">
+              <div class="project-mark">
+                <i class="bi bi-folder2"></i>
+              </div>
+              <div class="project-copy">
+                <strong>{{ project.projectName }}</strong>
+                <span>{{ project.clientName }}</span>
+              </div>
+              <div class="project-meta">
+                <span>{{ project.startDate | date:'MMM d' }}</span>
+                <small>{{ project.employeeName || 'Unassigned' }}</small>
+              </div>
+            </div>
+          } @empty {
+            <div class="empty-state">
+              <i class="bi bi-folder2-open"></i>
+              <p>No recent projects</p>
+            </div>
+          }
+        </div>
+      </article>
+    </section>
+  }
+</div>

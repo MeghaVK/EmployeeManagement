@@ -10,15 +10,30 @@ import { SIDEBAR_MENU } from '../../shared/constants/sidemenus';
 })
 export class Layout {
   private router = inject(Router);
-  isSidebarOpen = true;
   sidebarMenu = SIDEBAR_MENU;
-
-  toggleSidebar(){
-    this.isSidebarOpen = !this.isSidebarOpen;
+  loggedInUser:any;
+isSidebarCollapsed = false;
+isSidebarOpen = false;
+  ngOnInit():void{
+    this.loggedInUser=JSON.parse(localStorage.getItem('emp_user') || '{}');
+    console.log('Logged in user:', this.loggedInUser);
   }
 
-  closeSidebar(){
+ toggleDesktopSidebar(): void {
+  this.isSidebarCollapsed = !this.isSidebarCollapsed;
+}
 
+toggleMobileSidebar(): void {
+  this.isSidebarOpen = !this.isSidebarOpen;
+}
+
+closeSidebar(): void {
+  this.isSidebarOpen = false;
+}
+
+  logout(){
+    localStorage.removeItem('emp_user');
+    this.router.navigateByUrl('/login');
   }
 
 }

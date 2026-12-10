@@ -6,17 +6,23 @@ export const SIDEBAR_MENU: SidebarMenuGroup[] = [
         items: [
             {
                 label: 'Dashboard',
-                icons: 'fa-solid fa-gauge',
+                icon: 'bi-grid-1x2-fill',
                 route: '/admin/dashboard'
             },
             {
                 label: 'Employees',
-                icons: 'bi-people',
+                icon: 'bi-people-fill',
                 route: '/admin/employee'
             },
             {
+                label: 'Add Employees',
+                icon: 'bi-person-plus-fill',
+                route: '/admin/employee-form'
+            },
+            
+            {
                 label: 'Projects',
-                icons: 'bi-people',
+                icon: 'bi-kanban-fill',
                 route: '/admin/projects'
             }
         ]

@@ -20,4 +20,5 @@ export const routes: Routes = [
       { path: 'employee-form/:id', component: EmployeeForm }
     ]
   }
-];
+]
+   

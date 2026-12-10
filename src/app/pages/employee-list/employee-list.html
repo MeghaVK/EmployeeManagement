@@ -1,1 +1,121 @@
-<p>employee-list works!</p>
+<div class="employee-list-section">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+        <div>
+            <h6 class="section-title mb-1">Employee List</h6>
+             <p class="text-muted small mb-0">
+        Manage all registered employees
+      </p>
+        </div>
+
+    </div>
+
+    <div class="table-responsive employee-table-wrapper">
+        <table class="table employee-table align-middle mb-0 ">
+             <thead>
+        <tr>
+          <th>#</th>
+          <th>Employee Id</th>
+          <th>Employee Name</th>
+          <th>Contact No</th>
+          <th>Email Id</th>
+          <th>Gender</th>
+          <th>Role</th>
+          <th class="text-center">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (isLoading()) {
+          <tr>
+            <td colspan="8" class="text-center py-5">
+              <span class="spinner-border spinner-border-sm text-primary me-2" aria-hidden="true"></span>
+              Loading employees...
+            </td>
+          </tr>
+        } @else if (hasError()) {
+          <tr>
+            <td colspan="8" class="text-center py-5">
+              <p class="mb-2">Unable to load employees.</p>
+              <button type="button" class="btn btn-sm btn-primary" (click)="loadEmployees()">Try again</button>
+            </td>
+          </tr>
+        } @else {
+        @for(emp of empList(); track emp.employeeId){
+               <tr>
+            <td>{{ $index + 1 }}</td>
+  <td>{{ emp.employeeId }}</td>
+            <td>
+              <div class="employee-info">
+                <div class="employee-avatar">
+                  {{ emp.employeeName.charAt(0).toUpperCase() }}
+                </div>
+                <span class="employee-name">
+                  {{ emp.employeeName }}
+                </span>
+              </div>
+            </td>
+
+            <td>{{ emp.contactNo }}</td>
+
+            <td>{{ emp.emailId }}</td>
+
+            <td>{{ emp.gender }}</td>
+
+            <td>
+              <span class="role-badge">{{ emp.role }}</span>
+            </td>
+
+            <!-- <td>
+              <span class="status-badge"
+                    [class.active]="emp.status === 'Active'"
+                    [class.inactive]="emp.status === 'Inactive'">
+                {{ emp.status }}
+              </span>
+            </td> -->
+
+            <td>
+              <div class="table-actions">
+                <!-- <button type="button"
+                        class="btn btn-action edit-btn"
+                        title="Edit Employee"
+                        (click)="onEdit(emp)">
+                  <i class="bi bi-pencil-square"></i>
+                </button> -->
+                <button type="button"
+                        class="btn btn-action edit-btn"
+                        title="Edit Employee"
+                        routerLink="/admin/employee-form/{{emp.employeeId}}">
+                  <i class="bi bi-pencil-square"></i>
+                </button>
+
+                <button type="button"
+                        class="btn btn-action delete-btn"
+                        title="Delete Employee"
+                        (click)="onDelete(emp.employeeId)">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="8" class="text-center py-4">
+              <i class="bi bi-people empty-icon"></i>
+              <p class="mb-0 mt-2">No employees found.</p>
+            </td>
+          </tr>
+        }
+        }
+
+      </tbody>
+    
+  
+
+  <!-- Table Footer -->
+  <div class="table-footer">
+    <span>Showing  employees</span>
+  </div>
+       
+
+        </table>
+    </div>
+</div>

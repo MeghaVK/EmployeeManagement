@@ -1,47 +1,140 @@
-<div class="app-wrapper">
-    <!-- Mobile sidebar -->
-    @if(isSidebarOpen){
-    <div class="sidebar-overlay" (click)="closeSidebar()"></div>
-    }
 
-    <!--  sidebar -->
-    <aside class="app-sidebar" [class.sidebar-open]="isSidebarOpen">
+<div
+  class="app-wrapper"
+  [class.sidebar-collapsed]="isSidebarCollapsed">
 
-        <div class="sidebar-brand d-felx align-items-center gap-2 px-4 py-4">
-            <div class="brand-icon">EM</div>
-            <div class="brand-name">Employee<span>Hub</span></div>
+  <!-- Mobile overlay -->
+  @if (isSidebarOpen) {
+    <div
+      class="sidebar-overlay"
+      (click)="closeSidebar()">
+    </div>
+  }
 
+  <!-- Sidebar -->
+  <aside
+    class="app-sidebar"
+    [class.sidebar-open]="isSidebarOpen">
+
+    <!-- Brand -->
+    <div class="sidebar-brand d-flex align-items-center gap-2 px-4 py-4">
+      <div class="brand-icon">EM</div>
+
+      <div class="brand-name">
+        Employee<span>Hub</span>
+      </div>
+    </div>
+
+    <!-- Dynamic navigation -->
+    <nav class="sidebar-nav flex-grow-1 py-4">
+
+      @for (group of sidebarMenu; track group.title) {
+
+        <div class="menu-title">
+          {{ group.title }}
         </div>
 
-        <!-- navigation -->
+        <ul class="list-unstyled">
+          @for (item of group.items; track item.route) {
+            <li>
+              <a
+                [routerLink]="item.route"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="closeSidebar()"
+                class="nav-item"
+                [title]="item.label">
 
-        <nav class="sidebar-nav flex-grow-1 py-4 mt-4">
+                <i [class]="'bi ' + item.icon"></i>
 
-            @for(group of sidebarMenu;track group.title){
-            <div class="menu-title">
-                {{ group.title }}
-            </div>
+                <span class="menu-label">
+                  {{ item.label }}
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+      }
 
-            <ul>
-                @for(item of group.items;track item.label){
-                <li>
-                    <a [routerLink]="item.route" routerLinkActive="active" (click)="closeSidebar()" class="nav-item">
-                        <i class="bi" [class]=" 'bi'+item.icons"></i>
-                        {{item.label}}</a>
-                </li>
-                }
-            </ul>
+    </nav>
 
-            }
+    <!-- Sidebar footer -->
+    <div class="sidebar-footer">
+      <div>© 2026 EmployeeHub</div>
+      <small>Employee Management System</small>
+    </div>
 
+  </aside>
 
+  <!-- Main section -->
+  <main class="main-section">
 
-        </nav>
-         <!-- Sidebar Footer -->
-  <div class="sidebar-footer">
-    <div>© 2026 EmployeeHub</div>
-    <small>Employee Management System</small>
-  </div>
+    <!-- Top navbar -->
+    <header class="top-navbar d-flex align-items-center justify-content-between px-3 px-lg-4">
 
-    </aside>
+      <div class="d-flex align-items-center gap-3">
+
+        <!-- Desktop collapse button -->
+        <button
+          type="button"
+          class="btn btn-light menu-toggle d-none d-lg-inline-flex"
+          (click)="toggleDesktopSidebar()"
+          aria-label="Toggle sidebar">
+
+          <i class="bi bi-list fs-4"></i>
+        </button>
+
+        <!-- Mobile menu button -->
+        <button
+          type="button"
+          class="btn btn-light menu-toggle d-lg-none"
+          (click)="toggleMobileSidebar()"
+          aria-label="Open sidebar">
+
+          <i class="bi bi-list fs-4"></i>
+        </button>
+
+        <div>
+          <h5 class="mb-0">Employee Management</h5>
+
+          <small class="text-muted d-none d-sm-block">
+            Manage your workforce efficiently
+          </small>
+        </div>
+
+      </div>
+
+      <!-- User section -->
+      <div class="navbar-right d-flex align-items-center gap-3">
+
+        <!-- <div class="user-avatar">
+          {{ loggedInUser?.employeeName }}
+        </div> -->
+
+        <div class="user-details d-none d-sm-flex flex-column">
+          <strong>{{ loggedInUser?.employeeName }}</strong>
+          <!-- <small>Administrator</small> -->
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-outline-primary logout-btn"
+          (click)="logout()">
+
+          <i class="bi bi-box-arrow-right me-1"></i>
+          <span class="d-none d-sm-inline">Logout</span>
+
+        </button>
+
+      </div>
+
+    </header>
+
+    <!-- Dynamic page content -->
+    <section class="page-content">
+      <router-outlet></router-outlet>
+    </section>
+
+  </main>
+
 </div>

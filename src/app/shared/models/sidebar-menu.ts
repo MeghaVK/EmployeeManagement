@@ -1,6 +1,6 @@
 export interface SidebarMenuItem{
     label:string,
-    icons:string,
+    icon:string,
     route:string
 }
 
